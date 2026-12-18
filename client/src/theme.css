@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #dedfd8;
+  --surface: #f1f1ea;
+  --surface-2: #e7e8e0;
+  --well: #cfd0c6;
+  --text: #1c1d1b;
+  --dim: #67695f;
+  --border: #b4b6aa;
+  --accent: #f59e00;
+  --on-accent: #241600;
+  --lcd: #17181a;
+  --lcd-text: #ffb020;
+  --ledge: #a9aba0;
+  --ledge-accent: #b96f00;
+  --hi: rgba(255, 255, 255, 0.75);
+  --radius: 10px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101215;
+    --surface: #1e2128;
+    --surface-2: #262a33;
+    --well: #0a0b0e;
+    --text: #e9e7de;
+    --dim: #9b988c;
+    --border: #363a44;
+    --accent: #ffb020;
+    --on-accent: #241600;
+    --lcd: #060708;
+    --lcd-text: #ffb020;
+    --ledge: #050607;
+    --ledge-accent: #8a5a00;
+    --hi: rgba(255, 255, 255, 0.09);
+  }
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Silk-screened micro label printed on the chassis */
+.silk {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+/* Raised face plate */
+.plate {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--hi), 0 2px 0 var(--ledge);
+}
+
+/* Recessed well: fields and readouts sit down in the chassis */
+.well {
+  background: var(--well);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 -1px 0 var(--hi);
+}
+
+.lcd {
+  background: var(--lcd);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7), inset 0 -1px 0 var(--hi);
+  color: var(--lcd-text);
+}
+
+/* Physical key: solid bottom ledge, drops when pressed */
+.key {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 var(--hi), 0 3px 0 var(--ledge);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 70ms ease, box-shadow 70ms ease, background 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 var(--hi), 0 0 0 var(--ledge);
+}
+.key:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.key-amber {
+  background: var(--accent);
+  border-color: var(--ledge-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 var(--ledge-accent);
+  color: var(--on-accent);
+}
+.key-amber:active:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 0 var(--ledge-accent);
+}
+
+/* Key latched down = selected state */
+.key-on {
+  background: var(--well);
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3), 0 1px 0 var(--ledge);
+}
+
+/* LED lamp */
+.lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: none;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.45), 0 0 7px 1px currentColor;
+}
+.lamp-off {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  opacity: 0.35;
+}
+
+/* A known name inside a thought: pressable, but quiet — a dotted
+   underline in the kind's color, no chip, no glow, so a page full of
+   links still reads as plain writing. */
+.entity-link {
+  --link: var(--accent);
+  display: inline;
+  padding: 0 0.05em;
+  margin: 0 -0.05em;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: underline dotted color-mix(in srgb, var(--link) 75%, transparent) 1.5px;
+  text-underline-offset: 0.22em;
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 120ms ease;
+}
+.entity-link:active {
+  background: color-mix(in srgb, var(--link) 22%, transparent);
+}
+
+/* Inline @/# picker rising under the writing box while typing */
+@keyframes picker-in {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.picker-in {
+  animation: picker-in 160ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Toast notice floating above the dock */
+@keyframes toast-in {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-in {
+  animation: toast-in 200ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.field {
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  width: 100%;
+}
+.field::placeholder {
+  color: var(--dim);
+  opacity: 0.75;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(28px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-in {
+  animation: sheet-up 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@keyframes lamp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.lamp-pulse {
+  animation: lamp-pulse 1.1s ease-in-out infinite;
+}
+
+/* The brain viewport: a dark LCD screen sunk into the chassis, both modes.
+   Deep blue-black so the glowing wire lines carry the picture. */
+.brain-screen {
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 42%, #0b1a2c 0%, #050b14 55%, #03060a 100%);
+}
+.brain-scanlines {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 105% 100% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in, .lamp-pulse, .picker-in, .toast-in { animation: none; }
+  .key { transition: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
